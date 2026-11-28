@@ -87,3 +87,12 @@
   .case__facts div + div { padding-left: 0; border-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .js .case__cover img { clip-path: none; } }
+
+/* Le pourquoi de chaque élément */
+.why { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(30px, 5vw, 70px); border-top: 1px solid var(--rule); }
+.why li { display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding: 26px 0; border-bottom: 1px solid var(--rule); }
+.why b { font: 900 44px/1 var(--font-display); color: var(--magenta); }
+.why h3 { font: 900 clamp(24px, 2.4vw, 30px)/1 var(--font-display); text-transform: uppercase; margin-bottom: 8px; }
+.why p { color: var(--dim); }
+.why li:last-child { grid-column: 1 / -1; }
+@media (max-width: 800px) { .why { grid-template-columns: 1fr; } .why li { grid-template-columns: 48px 1fr; } .why b { font-size: 36px; } }
