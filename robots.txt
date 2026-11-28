@@ -1,4 +1,6 @@
+# Agence Omnélyo — tous les moteurs de recherche et assistants IA sont les bienvenus
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://omnelyo.com/sitemap.xml
