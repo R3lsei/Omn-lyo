@@ -231,3 +231,29 @@ if (finePointer && !reduced) $$(".panel__stage, .pole__stage").forEach(st => {
   });
   st.addEventListener("pointerleave", () => (art.style.transform = ""));
 });
+
+/* Images inclinables et parallaxe (pages projet) */
+if (finePointer && !reduced) $$("[data-tilt]").forEach(el => {
+  const img = el.querySelector("img");
+  el.addEventListener("pointermove", e => {
+    const r = el.getBoundingClientRect();
+    img.style.transform = `perspective(1000px) rotateY(${((e.clientX - r.left) / r.width - .5) * 10}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 10}deg) scale(1.02)`;
+  });
+  el.addEventListener("pointerleave", () => (img.style.transform = ""));
+});
+if (!reduced) {
+  const px = $$("[data-parallax]");
+  if (px.length) {
+    let t = false;
+    const run = () => {
+      px.forEach(img => {
+        const r = img.parentElement.getBoundingClientRect();
+        const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+        img.style.translate = `0 ${Math.max(-1, Math.min(1, p)) * -4}%`;
+      });
+      t = false;
+    };
+    addEventListener("scroll", () => { if (!t) { t = true; requestAnimationFrame(run); } }, { passive: true });
+    run();
+  }
+}
