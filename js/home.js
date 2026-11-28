@@ -110,3 +110,124 @@ if (!reduced) {
   addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(par); } }, { passive: true });
   par();
 }
+
+/* =====================================================================
+   Version 3 : fleurs, animaux, titres, pied de page
+   ===================================================================== */
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+/* Fleurs : elles poussent avec le défilement, puis restent ouvertes */
+(function gardens() {
+  const gs = $$(".garden");
+  if (!gs.length) return;
+  if (reduced) { gs.forEach(g => g.style.setProperty("--g", 1)); return; }
+  const best = new WeakMap();
+  let tick = false;
+  const grow = () => {
+    gs.forEach(g => {
+      if (!g.offsetParent) return;
+      const r = g.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 0.75 + r.height * 0.4)));
+      const v = Math.max(best.get(g) || 0, p);       // une fleur ouverte ne se referme pas
+      if (v !== best.get(g)) { best.set(g, v); g.style.setProperty("--g", v.toFixed(3)); }
+    });
+    tick = false;
+  };
+  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(grow); } }, { passive: true });
+  addEventListener("resize", grow);
+  grow();
+})();
+
+/* Titres de section : les mots montent un à un */
+(function splitTitles() {
+  if (!("IntersectionObserver" in window)) return;
+  const titles = $$("main .display").filter(t => !t.closest(".rdv__head, .page__head"));
+  titles.forEach(t => {
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(w => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { frag.append(w); return; }
+          const o = document.createElement("span"), inner = document.createElement("span");
+          o.className = "wd"; o.style.setProperty("--wi", i++); inner.textContent = w; o.append(inner); frag.append(o);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== "svg") walk(n);
+    });
+    walk(t);
+    t.classList.add("split");
+  });
+  const io3 = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("is-in"); io3.unobserve(e.target); }
+  }), { threshold: 0.3 });
+  titles.forEach(t => io3.observe(t));
+  // filet de sécurité : rien ne reste caché si l'observateur ne se déclenche pas
+  setTimeout(() => titles.forEach(t => { const r = t.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) t.classList.add("is-in"); }), 2500);
+})();
+
+/* Pied de page : le logo se construit pièce par pièce */
+(function footerMark() {
+  const m = document.querySelector(".footer__mark");
+  if (!m) return;
+  $$("path", m).forEach((p, i) => p.style.setProperty("--fi", i));
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { m.classList.add("is-in"); o.disconnect(); } }), { threshold: 0.3 }).observe(m);
+})();
+
+/* Le chat : il se cache quand on s'éloigne, revient, dit bonjour, tapote quand on vise le bouton */
+(function catLife() {
+  const peek = document.querySelector(".peek"), first = document.querySelector(".first");
+  if (!peek || !first) return;
+  let said = false;
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      peek.classList.add("is-up");
+      if (!said) { said = true; setTimeout(() => { first.classList.add("is-saying"); setTimeout(() => first.classList.remove("is-saying"), 2600); }, 1300); }
+    } else peek.classList.remove("is-up");
+  }), { threshold: 0.35 }).observe(first);
+  const btn = first.querySelector(".btn");
+  if (btn) {
+    btn.addEventListener("pointerenter", () => first.classList.add("is-tapping"));
+    btn.addEventListener("pointerleave", () => first.classList.remove("is-tapping"));
+    btn.addEventListener("focus", () => first.classList.add("is-tapping"));
+    btn.addEventListener("blur", () => first.classList.remove("is-tapping"));
+  }
+})();
+
+/* L'oiseau : il regarde du côté de la souris et s'envole un instant si on le touche */
+(function birdLife() {
+  const bird = document.querySelector(".bird");
+  if (!bird || reduced) return;
+  const flutter = () => {
+    if (bird.classList.contains("is-flutter")) return;
+    bird.classList.add("is-flutter");
+    setTimeout(() => bird.classList.remove("is-flutter"), 1400);
+  };
+  bird.addEventListener("pointerenter", flutter);
+  bird.addEventListener("click", flutter);
+  if (finePointer) addEventListener("pointermove", e => {
+    const r = bird.getBoundingClientRect();
+    bird.classList.toggle("is-left", e.clientX < r.left + r.width / 2 - 40);
+  }, { passive: true });
+})();
+
+/* Boutons légèrement aimantés */
+if (finePointer && !reduced) $$(".btn").forEach(b => {
+  b.addEventListener("pointermove", e => {
+    const r = b.getBoundingClientRect();
+    b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.12}px ${(e.clientY - r.top - r.height / 2) * 0.22}px`;
+  });
+  b.addEventListener("pointerleave", () => (b.style.translate = ""));
+});
+
+/* Visuels des pôles : légère inclinaison sous la souris */
+if (finePointer && !reduced) $$(".panel__stage, .pole__stage").forEach(st => {
+  const art = st.querySelector(".art__in");
+  if (!art) return;
+  st.addEventListener("pointermove", e => {
+    const r = st.getBoundingClientRect();
+    art.style.transform = `perspective(900px) rotateY(${((e.clientX - r.left) / r.width - .5) * 8}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 8}deg)`;
+  });
+  st.addEventListener("pointerleave", () => (art.style.transform = ""));
+});
