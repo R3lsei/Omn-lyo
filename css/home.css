@@ -400,3 +400,4 @@ ul, ol { padding: 0; list-style: none; }
 }
 .pcard__img { background: #fff; display: grid; place-items: center; padding: clamp(14px, 2vw, 24px); }
 .pcard__img img { object-fit: contain; height: auto; max-height: 560px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

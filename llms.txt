@@ -4,6 +4,9 @@
 
 Nom : Agence Omnélyo (aussi écrit Omnélyo, Omnelyo, OMNÉLYO). Site : https://omnelyo.com/
 
+## L'agence
+- [À propos d'Agence Omnélyo](https://omnelyo.com/a-propos/) : qui est l'agence, son fondateur, ses services, sa méthode, sa zone d'intervention.
+
 ## Expertises
 - [Communication](https://omnelyo.com/communication/) : conseil et stratégie de communication, création d'identités visuelles, supports de communication, accompagnement des entreprises.
 - [Digital](https://omnelyo.com/digital/) : gestion et animation des réseaux sociaux, contenus visuels et audiovisuels, montage vidéo, création de sites internet.
