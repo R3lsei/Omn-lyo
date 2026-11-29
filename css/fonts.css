@@ -1,0 +1,17 @@
+/* Polices hébergées sur le site (licence SIL Open Font License) et polices de secours calibrées
+   aux mêmes dimensions, pour que la page ne bouge pas pendant le chargement. */
+@font-face { font-family: "Big Shoulders Display"; src: url("/assets/fonts/bsd-800.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Big Shoulders Display"; src: url("/assets/fonts/bsd-900.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("/assets/fonts/hg-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("/assets/fonts/hg-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("/assets/fonts/hg-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("/assets/fonts/hg-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("/assets/fonts/is-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url("/assets/fonts/cv-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url("/assets/fonts/cv-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "BSD Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Arimo Bold"), local("Liberation Sans Bold"); font-weight: 700; font-style: normal;
+  size-adjust: 78.3%; ascent-override: 125.7%; descent-override: 27.2%; line-gap-override: 0.0%; }
+@font-face { font-family: "HG Fallback"; src: local("Arial"), local("ArialMT"), local("Arimo"), local("Liberation Sans"); font-weight: 400; font-style: normal;
+  size-adjust: 96.8%; ascent-override: 103.3%; descent-override: 31.3%; line-gap-override: 0.0%; }
+@font-face { font-family: "IS Fallback"; src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Tinos Italic"), local("Liberation Serif Italic"); font-weight: 400; font-style: italic;
+  size-adjust: 83.6%; ascent-override: 118.4%; descent-override: 37.1%; line-gap-override: 0.0%; }

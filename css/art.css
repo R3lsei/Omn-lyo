@@ -58,3 +58,5 @@
 .ai-ideas i:nth-child(3) { left: 77.5%; animation-delay: -4s; }
 .ai-human { position: absolute; left: 50%; top: 83.3%; transform: translateX(-50%); background: var(--magenta); color: var(--white); padding: .9em 1.8em; border-radius: 3em; font-weight: 600; font-size: 1.1em; white-space: nowrap; box-shadow: 0 1.2em 2.4em -1.2em rgba(162, 24, 91, .8); }
 
+
+.art img { height: auto; }
