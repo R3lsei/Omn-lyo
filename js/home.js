@@ -37,42 +37,6 @@ $$("[data-words]").forEach(el => {
   addEventListener("scroll", light, { passive: true }); light();
 });
 
-/* Héros : rubans aux couleurs du logo, visibles à travers les lettres */
-(function ribbons() {
-  const c = document.getElementById("ribbons"); if (!c) return;
-  const ctx = c.getContext("2d");
-  const defs = [
-    { col: "#E0307E", off: .05, amp: .38, th: .62, sp: .22, ph: 0 },
-    { col: "#5B4CE0", off: .55, amp: .32, th: .5, sp: .17, ph: 1.9 },
-    { col: "#F4F0EA", off: .32, amp: .45, th: .16, sp: .28, ph: 3.2 },
-    { col: "#A2185B", off: .85, amp: .3, th: .3, sp: .2, ph: 4.4 },
-  ];
-  let w = 0, h = 0, run = false, mx = .5;
-  const size = () => { const r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); w = r.width; h = r.height; c.width = w * d; c.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
-  function draw(now) {
-    const t = now / 1000;
-    ctx.fillStyle = "#17143A"; ctx.fillRect(0, 0, w, h);
-    for (const r of defs) {
-      ctx.beginPath();
-      const top = [], bot = [];
-      for (let x = -20; x <= w + 20; x += 14) {
-        const u = x / w;
-        const y = h * (r.off + Math.sin(u * 4.2 + t * r.sp + r.ph + (mx - .5) * 1.2) * r.amp * .5 + (u - .5) * -.5);
-        const th = h * r.th * (.45 + .55 * Math.abs(Math.sin(u * 2.6 + t * r.sp * .7 + r.ph)));
-        top.push([x, y - th / 2]); bot.push([x, y + th / 2]);
-      }
-      ctx.moveTo(...top[0]); top.forEach(p => ctx.lineTo(...p));
-      for (let i = bot.length - 1; i >= 0; i--) ctx.lineTo(...bot[i]);
-      ctx.closePath(); ctx.fillStyle = r.col; ctx.fill();
-    }
-    if (run && !reduced) requestAnimationFrame(draw);
-  }
-  size(); addEventListener("resize", () => { size(); if (reduced) draw(4000); });
-  addEventListener("pointermove", e => { mx = e.clientX / innerWidth; }, { passive: true });
-  if (reduced) { draw(4000); return; }
-  new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !run) { run = true; requestAnimationFrame(draw); } else if (!v) run = false; }).observe(c);
-})();
-
 /* Soulignements dessinés, chat qui passe la tête, chiffres */
 const io2 = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
@@ -212,15 +176,6 @@ const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
   }, { passive: true });
 })();
 
-/* Boutons légèrement aimantés */
-if (finePointer && !reduced) $$(".btn").forEach(b => {
-  b.addEventListener("pointermove", e => {
-    const r = b.getBoundingClientRect();
-    b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.12}px ${(e.clientY - r.top - r.height / 2) * 0.22}px`;
-  });
-  b.addEventListener("pointerleave", () => (b.style.translate = ""));
-});
-
 /* Visuels des pôles : légère inclinaison sous la souris */
 if (finePointer && !reduced) $$(".panel__stage, .pole__stage").forEach(st => {
   const art = st.querySelector(".art__in");
@@ -257,3 +212,244 @@ if (!reduced) {
     run();
   }
 }
+
+/* Ouverture : en défilant, on avance dans le mot et on traverse le « O » */
+(function tunnel() {
+  const hero = document.querySelector(".hero"), zoom = document.querySelector(".hero__zoom");
+  if (!hero || !zoom || reduced) return;
+  const stage = hero.querySelector(".hero__stage");
+  stage.querySelectorAll(".hero__tag, .hero__down").forEach(el => el.classList.add("hero__fade"));
+  hero.classList.add("is-tunnel");
+  const cl = v => Math.max(0, Math.min(1, v));
+  const smooth = q => q * q * (3 - 2 * q);
+  let base = null, cur = 0, last = 0, visible = true, raf = 0;
+  const target = () => cl(-hero.getBoundingClientRect().top / (hero.offsetHeight - innerHeight));
+  const measure = () => {
+    zoom.style.transform = "none";
+    const z = zoom.getBoundingClientRect(), st = stage.getBoundingClientRect();
+    base = { hx: z.left - st.left + z.width * .0633, hy: z.top - st.top + z.height * .586, cx: st.width / 2, cy: st.height / 2, r: z.width * .036, d: Math.hypot(st.width, st.height) / 2 };
+    cur = target(); apply(cur);
+  };
+  function apply(p) {
+    const z = cl(p / .96), e = smooth(z);
+    const s = Math.pow(base.d / base.r * 1.5, Math.pow(z, 1.35));
+    zoom.style.transform = `translate3d(${((base.cx - base.hx) * e).toFixed(2)}px, ${((base.cy - base.hy) * e).toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+    hero.style.setProperty("--fade", (1 - cl(p * 6)).toFixed(3));
+  }
+  function loop(now) {
+    raf = 0;
+    const dt = Math.min(64, now - (last || now)); last = now;
+    const t = target();
+    cur += (t - cur) * (1 - Math.pow(1 - .14, dt / 16.7));   // amorti indépendant de la fréquence d'écran
+    if (Math.abs(t - cur) < .0004) cur = t;
+    if (base) apply(cur);
+    if (visible) raf = requestAnimationFrame(loop);
+  }
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !raf) { last = 0; raf = requestAnimationFrame(loop); } }).observe(hero);
+  addEventListener("resize", measure);
+  addEventListener("load", measure);
+  measure();
+})();
+
+/* Menu déroulant */
+(function menu() {
+  const m = document.querySelector(".menu"); if (!m) return;
+  const btn = m.querySelector(".menu__btn"), panel = m.querySelector(".menu__panel");
+  const set = open => {
+    m.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", open);
+    panel.toggleAttribute("inert", !open);
+    if (open) setTimeout(() => panel.querySelector("a").focus({ preventScroll: true }), 80);
+  };
+  set(false);
+  btn.addEventListener("click", () => set(!m.classList.contains("is-open")));
+  panel.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+  document.addEventListener("click", e => { if (!m.contains(e.target)) set(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && m.classList.contains("is-open")) { set(false); btn.focus(); } });
+})();
+
+/* Menu : physique des pancartes (pendules amortis, en chaîne). La souris ou le doigt les pousse */
+(function signsPhysics() {
+  const m = document.querySelector(".menu"); if (!m || reduced) return;
+  const panel = m.querySelector(".menu__panel");
+  const els = [...m.querySelectorAll(".sign")];
+  const S = els.map(el => ({ el, rest: parseFloat(el.style.getPropertyValue("--r")) || 0, a: 0, v: 0 }));
+  S.forEach(s => { s.a = s.rest; });
+  let raf = 0, last = 0, px = null, py = null, pt = 0;
+  const K = 34, C = 3.6, COUPLE = .45;          // raideur, amorti, transmission vers la pancarte du dessous
+  const render = () => S.forEach(s => { s.el.style.transform = `rotate(${s.a.toFixed(3)}deg)`; });
+  function step(now) {
+    const dt = Math.min(.033, (now - (last || now)) / 1000) || .016; last = now;
+    let energy = 0;
+    S.forEach((s, i) => {
+      const acc = -K * (s.a - s.rest) - C * s.v;
+      s.v += acc * dt;
+      if (i > 0) s.v -= S[i - 1].dv * COUPLE;   // la pancarte du dessus entraîne celle du dessous, en sens inverse
+      s.dv = acc * dt;
+      s.a += s.v * dt;
+      if (Math.abs(s.a - s.rest) > 22) s.v *= .8;
+      energy += Math.abs(s.v) + Math.abs(s.a - s.rest);
+    });
+    render();
+    raf = energy > .02 && m.classList.contains("is-open") ? requestAnimationFrame(step) : 0;
+  }
+  const kick = () => { if (!raf) { last = 0; raf = requestAnimationFrame(step); } };
+  // à l'ouverture : la chaîne arrive en se balançant
+  new MutationObserver(() => {
+    if (!m.classList.contains("is-open")) return;
+    S.forEach((s, i) => { s.a = s.rest; s.v = (i % 2 ? -1 : 1) * (70 + i * 25); s.dv = 0; });
+    setTimeout(kick, 420);
+  }).observe(m, { attributes: true, attributeFilter: ["class"] });
+  // la souris ou le doigt pousse les pancartes et leurs ficelles
+  panel.addEventListener("pointermove", e => {
+    const now = performance.now();
+    if (px !== null && now - pt < 80) {
+      const vx = (e.clientX - px) / Math.max(8, now - pt) * 16;      // pixels par image
+      S.forEach(s => {
+        const r = s.el.getBoundingClientRect(), str = s.el === els[0] ? r.top : 34;
+        const top = r.top - str;
+        if (e.clientX > r.left - 14 && e.clientX < r.right + 14 && e.clientY > top && e.clientY < r.bottom + 6) {
+          const lever = (e.clientY - top) / (r.bottom - top);                 // plus on touche bas, plus ça tourne
+          s.v += vx * (.5 + lever * 1.3);
+        }
+      });
+      kick();
+    }
+    px = e.clientX; py = e.clientY; pt = now;
+  }, { passive: true });
+  panel.addEventListener("pointerleave", () => { px = null; });
+  render();
+})();
+
+/* ===== Moteur physique commun : des objets suspendus qui se balancent quand on les bouscule ===== */
+const Swing = (() => {
+  const bodies = []; let raf = 0, last = 0, px = null, py = null, pt = 0;
+  function step(now) {
+    const dt = Math.min(.033, (now - (last || now)) / 1000) || .016; last = now;
+    let awake = false;
+    for (const b of bodies) {
+      if (b.sleep) continue;
+      const acc = -b.K * (b.a - b.rest) - b.C * b.v;
+      b.v += acc * dt; b.a += b.v * dt;
+      if (Math.abs(b.a - b.rest) > b.max) b.v *= .8;
+      b.apply(b.a);
+      if (Math.abs(b.v) + Math.abs(b.a - b.rest) < .02) { b.a = b.rest; b.v = 0; b.apply(b.a); b.sleep = true; } else awake = true;
+    }
+    raf = awake ? requestAnimationFrame(step) : 0;
+  }
+  const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(step); } };
+  function poke(b, imp) { b.v += imp; b.sleep = false; if (b.onPoke) b.onPoke(imp); wake(); }
+  function add(b) {
+    Object.assign(b, { K: 30, C: 3.2, max: 24, gain: 1, rest: 0, ...b, v: 0, sleep: true });
+    b.a = b.rest; b.apply(b.a); bodies.push(b);
+  }
+  if (!reduced) addEventListener("pointermove", e => {
+    const now = performance.now();
+    if (px !== null && now - pt < 80) {
+      const vx = (e.clientX - px) / Math.max(8, now - pt) * 16;
+      if (Math.abs(vx) > .3) for (const b of bodies) {
+        const r = b.el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) continue;
+        const pad = b.pad || 6;
+        if (e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad) {
+          const lever = b.fromBottom ? (r.bottom - e.clientY) / r.height : (e.clientY - r.top) / r.height;
+          poke(b, vx * b.gain * (.4 + Math.max(0, lever)));
+        }
+      }
+    }
+    px = e.clientX; py = e.clientY; pt = now;
+  }, { passive: true });
+  return { add, poke };
+})();
+
+/* 2. Étiquettes de prestations accrochées au fil */
+if (!reduced) $$(".pole2__tags li").forEach((li, i) => Swing.add({ el: li, rest: [-2, 1.5, -1, 2.5, -1.5, 1][i % 6], gain: 1.5, max: 30, K: 26, C: 2.6, apply: a => (li.style.transform = `rotate(${a.toFixed(2)}deg)`) }));
+
+/* 5. Cartes projets punaisées : elles pivotent sous la souris et se décrochent au clic */
+$$(".pc[data-pin]").forEach((pc, i) => {
+  const img = pc.querySelector(".pc__img");
+  if (!reduced) Swing.add({ el: img, rest: i % 2 ? 1.2 : -1.2, gain: .28, max: 7, K: 24, C: 2.8, apply: a => (img.style.transform = `rotate(${a.toFixed(2)}deg)`) });
+  pc.addEventListener("click", e => {
+    if (reduced || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); pc.classList.add("is-drop");
+    setTimeout(() => { location.href = pc.href; }, 620);
+  });
+});
+addEventListener("pageshow", () => $$(".pc.is-drop").forEach(pc => pc.classList.remove("is-drop")));
+
+/* 3. Fleurs qu'on bouscule : les tiges plient puis se redressent, un pétale peut tomber */
+if (!reduced) $$(".garden .fl").forEach(fl => {
+  const m = (fl.querySelector(".fl__stem").getAttribute("d") || "").match(/M\s*([\d.]+)\s+([\d.]+)/);
+  if (!m) return;
+  fl.style.transformBox = "view-box"; fl.style.transformOrigin = `${m[1]}px ${m[2]}px`;
+  let lastDrop = 0;
+  Swing.add({ el: fl, fromBottom: true, pad: 4, gain: .9, max: 22, K: 20, C: 2.2, apply: a => (fl.style.transform = `rotate(${a.toFixed(2)}deg)`),
+    onPoke: imp => {
+      const now = performance.now();
+      if (Math.abs(imp) < 9 || now - lastDrop < 1400) return;
+      const petal = fl.querySelector(".fl__petal"), heart = fl.querySelector(".fl__heart");
+      if (!petal || !heart) return;
+      lastDrop = now;
+      const r = heart.getBoundingClientRect(), d = Math.sign(imp) || 1, el = document.createElement("i");
+      el.className = "petal-fall";
+      el.style.cssText = `left:${r.left + r.width / 2 - 7}px;top:${r.top}px;background:${petal.getAttribute("fill")};--dx1:${d * 26}px;--dx2:${d * -8}px;--dx3:${d * 30}px`;
+      document.body.appendChild(el); setTimeout(() => el.remove(), 2500);
+    } });
+});
+
+/* 4. Boutons élastiques : ils s'étirent vers la souris puis claquent en revenant */
+if (finePointer && !reduced) $$(".btn").forEach(b => {
+  const st = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, raf: 0, last: 0 };
+  const tick = now => {
+    const dt = Math.min(.033, (now - (st.last || now)) / 1000) || .016; st.last = now;
+    const K = 170, C = 11;
+    st.vx += (-K * (st.x - st.tx) - C * st.vx) * dt; st.vy += (-K * (st.y - st.ty) - C * st.vy) * dt;
+    st.x += st.vx * dt; st.y += st.vy * dt;
+    const sp = Math.min(.14, Math.hypot(st.vx, st.vy) / 4000), ang = Math.atan2(st.vy, st.vx);
+    const sx = 1 + sp * Math.abs(Math.cos(ang)) - sp * .5 * Math.abs(Math.sin(ang)), sy = 1 + sp * Math.abs(Math.sin(ang)) - sp * .5 * Math.abs(Math.cos(ang));
+    b.style.translate = `${st.x.toFixed(2)}px ${st.y.toFixed(2)}px`; b.style.scale = `${sx.toFixed(3)} ${sy.toFixed(3)}`;
+    const moving = Math.abs(st.vx) + Math.abs(st.vy) + Math.abs(st.x - st.tx) + Math.abs(st.y - st.ty) > .05;
+    st.raf = moving ? requestAnimationFrame(tick) : 0;
+    if (!moving) { b.style.translate = st.tx || st.ty ? b.style.translate : ""; b.style.scale = ""; }
+  };
+  const go = () => { if (!st.raf) { st.last = 0; st.raf = requestAnimationFrame(tick); } };
+  addEventListener("pointermove", e => {
+    const r = b.getBoundingClientRect(), cx = r.left + r.width / 2 - st.x, cy = r.top + r.height / 2 - st.y;
+    const dx = e.clientX - cx, dy = e.clientY - cy;
+    const near = Math.abs(dx) < r.width / 2 + 50 && Math.abs(dy) < r.height / 2 + 40;
+    const nx = near ? Math.max(-26, Math.min(26, dx * .3)) : 0, ny = near ? Math.max(-16, Math.min(16, dy * .4)) : 0;
+    if (nx !== st.tx || ny !== st.ty) { st.tx = nx; st.ty = ny; go(); }
+  }, { passive: true });
+});
+
+/* 1. Le chat : on le caresse avec des allers-retours, il ferme les yeux et ronronne */
+(function petCat() {
+  const cat = document.querySelector(".cat"), first = document.querySelector(".first");
+  if (!cat || !first) return;
+  let lastX = null, dir = 0, flips = [], timer = 0;
+  const purr = () => { first.classList.add("is-purring"); clearTimeout(timer); timer = setTimeout(() => first.classList.remove("is-purring"), 1800); };
+  cat.addEventListener("pointermove", e => {
+    if (lastX !== null) {
+      const d = Math.sign(e.clientX - lastX);
+      if (d && d !== dir) { if (dir) flips.push(performance.now()); dir = d; }
+      const now = performance.now(); flips = flips.filter(t => now - t < 1200);
+      if (flips.length >= 3 || first.classList.contains("is-purring")) purr();
+    }
+    lastX = e.clientX;
+  });
+  cat.addEventListener("pointerleave", () => { lastX = null; flips = []; });
+  cat.addEventListener("click", purr);
+})();
+
+/* 6. L'escargot timide : au toucher il rentre dans sa coquille, puis ressort prudemment */
+(function shySnail() {
+  const sn = document.querySelector(".snail"), walk = sn && sn.querySelector(".snail__walk");
+  if (!walk) return;
+  let t1 = 0, t2 = 0;
+  walk.addEventListener("click", () => {
+    clearTimeout(t1); clearTimeout(t2);
+    sn.classList.remove("is-peeking"); sn.classList.add("is-shy");
+    t1 = setTimeout(() => { sn.classList.add("is-peeking"); }, 2600);                       // les antennes pointent d'abord
+    t2 = setTimeout(() => { sn.classList.remove("is-shy", "is-peeking"); }, 4200);           // puis il repart
+  });
+})();
