@@ -131,8 +131,8 @@ $$("[data-year]").forEach(el => (el.textContent = new Date().getFullYear()));
     btn.disabled = false; btn.style.opacity = "";
     $("#done-title").textContent = sent ? "Votre demande est envoyée." : "Votre demande est prête.";
     $("#done-text").textContent = sent
-      ? "Nous l'avons bien reçue. Le créneau vous sera confirmé par e-mail."
-      : "L'envoi automatique n'a pas abouti. Envoyez-la depuis votre messagerie, ou copiez-la et écrivez-nous à l'adresse ci-dessous.";
+      ? "Je l'ai bien reçue. Le créneau vous sera confirmé par e-mail."
+      : "L'envoi automatique n'a pas abouti. Envoyez-la depuis votre messagerie, ou copiez-la et écrivez-moi à l'adresse ci-dessous.";
     $("#done-body").textContent = text;
     $("#done-mail").href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Demande de rendez-vous — " + val("nom"))}&body=${encodeURIComponent(text)}`;
     $("#done-mail").hidden = sent;
