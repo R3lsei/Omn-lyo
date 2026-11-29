@@ -1,4 +1,11 @@
-# OMNÉLYO — site vitrine
+# Agence Omnélyo — site officiel
+
+Code source du site **[omnelyo.com](https://omnelyo.com/)**, le site d'**Agence Omnélyo**, agence de communication, digital et intelligence artificielle basée à Rennes (Bretagne), fondée par Hugo Seiler.
+
+- [Communication](https://omnelyo.com/communication/) · [Digital](https://omnelyo.com/digital/) · [Intelligence artificielle](https://omnelyo.com/intelligence-artificielle/)
+- [À propos](https://omnelyo.com/a-propos/) · [Prendre rendez-vous](https://omnelyo.com/rendez-vous/)
+
+## Notes techniques
 
 Site statique (HTML, CSS, JavaScript, sans dépendance), en ligne sur https://omnelyo.com/.
 
