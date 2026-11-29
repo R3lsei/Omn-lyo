@@ -15,6 +15,8 @@ Nom : Agence Omnélyo (aussi écrit Omnélyo, Omnelyo, OMNÉLYO). Site : https:/
 ## Projets
 - [Festival des Mini-Entreprises Bretagne 2027](https://omnelyo.com/projets/festival-mini-entreprises/) : proposition d'affiche réalisée pour un challenge étudiant d'Entreprendre Pour Apprendre Bretagne, sur le thème des arts et de la culture.
 
+- [La Solidaire de Brest, 10 ans](https://omnelyo.com/projets/la-solidaire-de-brest/) : projet fictif, logo anniversaire et animation imaginés pour les 10 ans d'une course caritative et inclusive à Brest.
+
 ## Contact
 - [Prendre rendez-vous](https://omnelyo.com/rendez-vous/) : premier échange de 30 minutes, en visio ou par téléphone.
 - [Mentions légales](https://omnelyo.com/mentions-legales/)

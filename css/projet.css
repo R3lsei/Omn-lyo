@@ -120,3 +120,16 @@
   .js .case figure.reveal img, .js .case figure.reveal figcaption { clip-path: none; opacity: 1; transform: none; }
   .case__cover img[data-parallax] { scale: 1; }
 }
+
+/* La Solidaire de Brest */
+.case--sb .case__cover img { background: #152a63; }
+.case__motion video { display: block; width: 100%; height: auto; background: #0b1230; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .8); }
+.js .case__motion figure.reveal video { clip-path: inset(100% 0 0 0); transition: clip-path 1.5s cubic-bezier(.7, 0, .2, 1) .1s; }
+.js .case__motion figure.reveal.is-in video { clip-path: inset(0); }
+.sb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 26px); }
+.sb-grid__wide { grid-column: 1 / -1; }
+.sb-grid img { box-shadow: 0 30px 70px -40px rgba(0, 0, 0, .8); }
+.case__note { color: var(--dim); font-size: 14px; margin-top: 20px; }
+.case__poster img[src*="sb-logo-actuel"] { background: #1b4a8a; }
+@media (max-width: 700px) { .sb-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .js .case__motion figure.reveal video { clip-path: none; } }
