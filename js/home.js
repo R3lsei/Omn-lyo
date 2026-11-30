@@ -453,3 +453,174 @@ if (finePointer && !reduced) $$(".btn").forEach(b => {
     t2 = setTimeout(() => { sn.classList.remove("is-shy", "is-peeking"); }, 4200);           // puis il repart
   });
 })();
+
+/* ===== Surprises des pages pôles ===== */
+(function poleSurprises() {
+  const art = document.querySelector(".ph__art[data-surprise]"); if (!art) return;
+  const kind = art.dataset.surprise, svg = art.querySelector("svg");
+  const played = () => art.classList.add("is-played");
+  const local = e => { const r = art.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r]; };
+
+  // Communication : la bulle se met à parler
+  if (kind === "talk") {
+    const words = ["Bonjour !", "Clair.", "Net.", "Juste.", "À vous !"];
+    const big = svg.querySelector(".il-com__big");
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("class", "il-say"); t.setAttribute("x", "95"); t.setAttribute("y", "75"); t.setAttribute("text-anchor", "middle");
+    big.appendChild(t);
+    let i = 0, timer = 0;
+    art.addEventListener("click", () => {
+      played(); t.textContent = words[i++ % words.length];
+      art.classList.remove("is-talking"); void art.offsetWidth; art.classList.add("is-talking");
+      clearTimeout(timer); timer = setTimeout(() => art.classList.remove("is-talking"), 1700);
+    });
+  }
+
+  // Digital : une gerbe de réactions qui retombe avec la gravité
+  if (kind === "likes") {
+    const shapes = [
+      '<svg viewBox="0 0 24 22" width="30"><path d="M12 21 C5 16 1 12 1 7 A5.5 5.5 0 0 1 12 4.5 A5.5 5.5 0 0 1 23 7 C23 12 19 16 12 21 Z" fill="#F4F0EA"/></svg>',
+      '<svg viewBox="0 0 24 22" width="26"><path d="M12 21 C5 16 1 12 1 7 A5.5 5.5 0 0 1 12 4.5 A5.5 5.5 0 0 1 23 7 C23 12 19 16 12 21 Z" fill="#E0307E"/></svg>',
+      '<svg viewBox="0 0 24 24" width="28"><circle cx="12" cy="12" r="11" fill="#FFC24B"/><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="#0E0C22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      '<svg viewBox="0 0 26 24" width="28"><path d="M2 11 H7 V22 H2 Z M9 11 L13 2 C15 2 16 3.5 15.5 6 L14.8 9 H22 C23.5 9 24.5 10.5 24 12 L21.5 20.5 C21 21.5 20 22 19 22 H9 Z" fill="#F4F0EA"/></svg>'
+    ];
+    const parts = []; let raf = 0, last = 0;
+    const step = now => {
+      const dt = Math.min(.033, (now - (last || now)) / 1000) || .016; last = now;
+      const H = art.clientHeight;
+      for (let k = parts.length - 1; k >= 0; k--) {
+        const p = parts[k];
+        p.vy += 900 * dt; p.vx *= .995; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.life -= dt;
+        if (p.y > H - 24 && p.vy > 0) { p.y = H - 24; p.vy *= -.42; p.vx *= .7; p.vr *= .6; }
+        p.el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.r}deg) scale(${Math.min(1, p.life * 2)})`;
+        if (p.life <= 0) { p.el.remove(); parts.splice(k, 1); }
+      }
+      raf = parts.length ? requestAnimationFrame(step) : 0;
+    };
+    art.addEventListener("click", e => {
+      played();
+      const [x0, , r] = local(e);
+      const phone = svg.querySelector(".il-dig__phone").getBoundingClientRect();
+      const ox = phone.left - r.left + phone.width / 2, oy = phone.top - r.top + phone.height * .3;
+      const n = reduced ? 0 : 16;
+      for (let k = 0; k < n; k++) {
+        const el = document.createElement("span"); el.className = "ph__fx"; el.innerHTML = shapes[k % shapes.length]; art.appendChild(el);
+        const a = -Math.PI / 2 + (Math.random() - .5) * 1.9, sp = 420 + Math.random() * 420;
+        parts.push({ el, x: ox - 14, y: oy - 14, vx: Math.cos(a) * sp + (x0 - ox) * .4, vy: Math.sin(a) * sp, r: Math.random() * 40 - 20, vr: (Math.random() - .5) * 400, life: 2.2 + Math.random() * .8 });
+      }
+      if (!raf) { last = 0; raf = requestAnimationFrame(step); }
+    });
+  }
+
+  // IA : les étoiles sont attirées par la souris, un clic en fait naître une
+  if (kind === "stars") {
+    const stars = [...svg.querySelectorAll(".il-star, .il-cursor")].map((inner, i) => {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", "g");   // calque qui porte l'attraction, le scintillement reste dessous
+      inner.parentNode.insertBefore(el, inner); el.appendChild(inner);
+      return { el, x: 0, y: 0, vx: 0, vy: 0, w: [1, .7, 1.3, .5][i] || 1 };
+    });
+    let tx = null, ty = null, raf = 0, last = 0;
+    const toSvg = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 200, (e.clientY - r.top) / r.height * 150]; };
+    const step = now => {
+      const dt = Math.min(.033, (now - (last || now)) / 1000) || .016; last = now;
+      let moving = false;
+      for (const s of stars) {
+        const b = s.c || (s.c = (() => { const bb = s.el.getBBox(); return [bb.x + bb.width / 2, bb.y + bb.height / 2]; })());
+        let gx = 0, gy = 0;
+        if (tx !== null) { const dx = tx - b[0], dy = ty - b[1], d = Math.hypot(dx, dy) || 1, pull = Math.min(28, 2400 / (d + 40)) * s.w; gx = dx / d * pull; gy = dy / d * pull; }
+        s.vx += (-60 * (s.x - gx) - 9 * s.vx) * dt; s.vy += (-60 * (s.y - gy) - 9 * s.vy) * dt;
+        s.x += s.vx * dt; s.y += s.vy * dt;
+        s.el.setAttribute("transform", `translate(${s.x.toFixed(2)} ${s.y.toFixed(2)})`);
+        if (Math.abs(s.vx) + Math.abs(s.vy) + Math.abs(s.x - gx) + Math.abs(s.y - gy) > .05) moving = true;
+      }
+      raf = moving ? requestAnimationFrame(step) : 0;
+    };
+    const go = () => { if (!raf && !reduced) { last = 0; raf = requestAnimationFrame(step); } };
+    art.addEventListener("pointermove", e => { [tx, ty] = toSvg(e); go(); });
+    art.addEventListener("pointerleave", () => { tx = ty = null; go(); });
+    art.addEventListener("click", e => {
+      played(); const [x, y] = local(e);
+      for (let k = 0; k < 3; k++) {
+        const sp = document.createElement("i"); sp.className = "sparkle";
+        sp.style.left = x + (k ? (Math.random() - .5) * 60 : 0) + "px"; sp.style.top = y + (k ? (Math.random() - .5) * 60 : 0) + "px";
+        sp.style.animationDelay = k * .08 + "s"; if (k) sp.style.transform = "scale(.6)";
+        art.appendChild(sp); setTimeout(() => sp.remove(), 1400);
+      }
+    });
+  }
+})();
+
+/* ===== Surprises des autres pages ===== */
+/* Rendez-vous : l'oiseau sautille d'étape en étape */
+(function rdvBird() {
+  const bird = document.querySelector(".rdv-bird"), steps = [...document.querySelectorAll(".stepper li")];
+  if (!bird || !steps.length) return;
+  const host = bird.offsetParent || bird.parentElement;
+  let cur = -1;
+  const place = hop => {
+    let i = steps.findIndex(s => s.classList.contains("is-on")); const done = i < 0;
+    if (done) i = steps.length - 1;
+    const li = steps[i], h = host.getBoundingClientRect(), r = li.getBoundingClientRect();
+    const x = r.left - h.left + (done ? r.width - 50 : 6), y = r.top - h.top - 46;
+    if (hop && i !== cur) { bird.classList.toggle("is-flip", i < cur); bird.classList.remove("is-hop"); void bird.offsetWidth; bird.classList.add("is-hop"); }
+    bird.style.transform = `translate(${x}px, ${y}px)`;
+    bird.classList.toggle("is-happy", done);
+    cur = i;
+  };
+  place(false);
+  addEventListener("resize", () => place(false));
+  new MutationObserver(() => place(!reduced)).observe(document.querySelector(".stepper"), { subtree: true, attributes: true, attributeFilter: ["class"] });
+})();
+
+/* À propos : on tamponne la carte d'identité */
+(function stampCard() {
+  const card = document.querySelector("[data-stamp]"); if (!card) return;
+  const svg = '<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="st-c" d="M60 60 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0"/></defs><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="60" r="29" fill="none" stroke="currentColor" stroke-width="2.5"/><text font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="15" fill="currentColor"><textPath href="#st-c" textLength="252" lengthAdjust="spacing">AGENCE OMNÉLYO · RENNES ·</textPath></text><path d="M48 60 l8 8 l16 -18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const colors = ["var(--magenta)", "var(--violet)", "var(--sun)"]; let n = 0;
+  card.addEventListener("click", e => {
+    if (e.target.closest("a")) return;
+    const r = card.getBoundingClientRect(), st = document.createElement("span");
+    st.className = "stamp"; st.innerHTML = svg;
+    st.style.left = e.clientX - r.left + "px"; st.style.top = e.clientY - r.top + "px";
+    st.style.setProperty("--r", (Math.random() * 40 - 20).toFixed(1) + "deg"); st.style.color = colors[n++ % colors.length];
+    card.appendChild(st); setTimeout(() => st.remove(), 4600);
+    const all = card.querySelectorAll(".stamp"); if (all.length > 4) all[0].remove();
+    card.classList.remove("is-thud"); void card.offsetWidth; card.classList.add("is-thud");
+  });
+})();
+
+/* Mini-Entreprises : l'affiche punaisée se balance */
+$$("[data-pinned]").forEach(fig => {
+  const img = fig.querySelector("img");
+  const wide = fig.classList.contains("case__cover");      // visuel large : balancement plus discret
+  if (img && !reduced) Swing.add({ el: img, rest: wide ? -.6 : -1.4, gain: wide ? .07 : .17, max: wide ? 3 : 6, K: 22, C: 2.4, apply: a => (img.style.transform = `rotate(${a.toFixed(2)}deg)`) });
+});
+
+/* La Solidaire de Brest : confettis pour les 10 ans */
+(function confetti() {
+  const fig = document.querySelector("[data-confetti]"); if (!fig || reduced) return;
+  const cols = ["#F4C400", "#FFC24B", "#1B3C9E", "#F4F0EA", "#E0307E"];
+  const parts = []; let raf = 0, last = 0;
+  const step = now => {
+    const dt = Math.min(.033, (now - (last || now)) / 1000) || .016; last = now;
+    for (let k = parts.length - 1; k >= 0; k--) {
+      const p = parts[k];
+      p.vy += 760 * dt; p.vx *= .985; p.vy *= .985; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.flip += p.vf * dt; p.life -= dt;
+      p.el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.r}deg) scaleY(${Math.cos(p.flip).toFixed(2)})`;
+      p.el.style.opacity = Math.min(1, p.life * 1.5);
+      if (p.life <= 0 || p.y > innerHeight + 40) { p.el.remove(); parts.splice(k, 1); }
+    }
+    raf = parts.length ? requestAnimationFrame(step) : 0;
+  };
+  fig.addEventListener("click", e => {
+    for (let k = 0; k < 70; k++) {
+      const el = document.createElement("i"); el.className = "confetti";
+      const w = 6 + Math.random() * 8;
+      el.style.cssText = `width:${w}px;height:${w * (k % 3 ? .45 : 1)}px;background:${cols[k % cols.length]};border-radius:${k % 3 ? 2 : 50}%`;
+      document.body.appendChild(el);
+      const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, sp = 380 + Math.random() * 520;
+      parts.push({ el, x: e.clientX, y: e.clientY, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: Math.random() * 360, vr: (Math.random() - .5) * 720, flip: 0, vf: 4 + Math.random() * 8, life: 2.4 + Math.random() });
+    }
+    if (!raf) { last = 0; raf = requestAnimationFrame(step); }
+  });
+})();
