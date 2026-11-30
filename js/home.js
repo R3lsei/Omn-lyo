@@ -362,8 +362,6 @@ const Swing = (() => {
   return { add, poke };
 })();
 
-/* 2. Étiquettes de prestations accrochées au fil */
-if (!reduced) $$(".pole2__tags li").forEach((li, i) => Swing.add({ el: li, rest: [-2, 1.5, -1, 2.5, -1.5, 1][i % 6], gain: 1.5, max: 30, K: 26, C: 2.6, apply: a => (li.style.transform = `rotate(${a.toFixed(2)}deg)`) }));
 
 /* 5. Cartes projets punaisées : elles pivotent sous la souris et se décrochent au clic */
 $$(".pc[data-pin]").forEach((pc, i) => {
