@@ -811,7 +811,9 @@ ul, ol { padding: 0; list-style: none; }
 .nb.is-peck .nb__head { animation: nbPeck .35s ease-in-out 2; }
 .nb.is-peck .nb__sign { animation: nbShake .5s ease-in-out; }
 .nb:disabled { cursor: default; }
-.nb:disabled .nb__sign { opacity: .45; }
+.nb:disabled .nb__sign > rect:first-child { fill: #6E5A33; transition: fill .4s; }
+.nb:disabled .nb__sign > path { opacity: .55; }
+.nb:disabled > svg > rect:first-child { opacity: .45; }
 .nb:disabled .nb__eye { opacity: 0; } .nb:disabled .nb__shut { opacity: 1; }
 .nb:disabled .nb__z { opacity: 1; animation: nbZ 2.4s ease-in-out infinite; }
 .nb:disabled .nb__bird { animation: nbBreath 3s ease-in-out infinite; }
@@ -839,3 +841,7 @@ ul, ol { padding: 0; list-style: none; }
   .car__nav { margin-top: 44px; gap: 12px; } .car__hint, .car__dots { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .car .why li { transition: opacity .2s !important; } }
+/* carrousel : panneaux au premier plan, compteur centré entre eux */
+.car__nav { position: relative; z-index: 10; }
+.car__mid { justify-content: center; }
+.car__hint { position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%) rotate(-2deg); white-space: nowrap; }
