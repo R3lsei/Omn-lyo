@@ -430,7 +430,6 @@ ul, ol { padding: 0; list-style: none; }
 .pc__img img { position: absolute; inset: 5%; width: 90%; height: 90%; object-fit: contain; transition: transform 1.4s var(--ease); }
 .pc__img--navy img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pc:hover .pc__img img { transform: scale(1.04) rotate(-1deg); }
-.pc__kind { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
 .pc__t { font: 900 clamp(26px, 2.6vw, 36px)/1 var(--font-display); text-transform: uppercase; }
 .pc__lead { color: var(--dim); font-size: 17px; max-width: 42ch; }
 
@@ -463,7 +462,6 @@ ul, ol { padding: 0; list-style: none; }
 .pc-ia .pole2__art { background: var(--sun); }
 .pole2__art svg { width: 78%; height: auto; overflow: visible; transition: transform .9s var(--ease); }
 .pole2 > a:hover .pole2__art svg { transform: scale(1.06) rotate(-2deg); }
-.pole2__n { position: absolute; top: 16px; left: 20px; font: 900 15px/1 var(--font-display); letter-spacing: .14em; color: var(--night); background: var(--bone); padding: 7px 10px; border-radius: 999px; }
 .pole2__body { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(22px, 2.4vw, 32px); }
 .pole2__t { font: 900 clamp(28px, 2.7vw, 40px)/.95 var(--font-display); text-transform: uppercase; }
 .pole2__body > p { color: var(--dim); font-size: 16.5px; }
