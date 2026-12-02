@@ -692,3 +692,44 @@ ul, ol { padding: 0; list-style: none; }
 .case__cover[data-pinned] { position: relative; overflow: visible; padding-top: 14px; }
 .case__cover[data-pinned] img { transform-origin: 50% 0; }
 .case__cover[data-pinned] .pc__pin { top: 2px; }
+
+/* Rendez-vous : choix en cartes illustrées */
+.choices { gap: 14px; }
+.choice[data-c="com"] { --cc: var(--magenta); }
+.choice[data-c="dig"] { --cc: var(--violet); }
+.choice[data-c="ia"] { --cc: var(--sun); }
+.choice[data-c="all"] { --cc: var(--bone); }
+.choice[data-c="visio"] { --cc: var(--violet); }
+.choice[data-c="tel"] { --cc: var(--sun); }
+.choice label { display: grid !important; grid-template-columns: 64px 1fr; align-items: center; gap: 16px; padding: 14px 18px 14px 14px !important; border: 2px solid rgba(244, 240, 234, .08) !important; border-radius: 22px !important; background: #201C4E; position: relative; transition: transform .6s cubic-bezier(.3, 1.5, .5, 1), border-color .3s, background .3s !important; }
+.choice__ic { width: 64px; height: 64px; border-radius: 16px; background: var(--cc); display: grid; place-items: center; transition: transform .6s cubic-bezier(.3, 1.6, .5, 1); }
+.choice__ic svg { width: 44px; height: 44px; overflow: visible; }
+.choice__tx { display: block; min-width: 0; }
+.choice label b { font-size: 23px !important; margin-bottom: 4px !important; }
+.choice label:hover { transform: translateY(-3px) rotate(-.8deg) !important; border-color: rgba(244, 240, 234, .14) !important; }
+.choice:nth-child(even) label:hover { transform: translateY(-3px) rotate(.8deg) !important; }
+.choice label:hover .choice__ic { transform: rotate(-8deg) scale(1.06); }
+.ci-dot { animation: ilDot 1.4s var(--d, 0s) ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.ci-star { transform-box: fill-box; transform-origin: center; animation: ilTwinkle 3.2s ease-in-out infinite; }
+.choice label:hover .ci-ring { animation: ring .5s ease-in-out 2; transform-box: fill-box; transform-origin: center; }
+@keyframes ring { 25% { transform: rotate(-8deg) translateY(-1px); } 75% { transform: rotate(8deg) translateY(-1px); } }
+@media (max-width: 560px) { .choice label { grid-template-columns: 52px 1fr; gap: 12px; } .choice__ic { width: 52px; height: 52px; border-radius: 14px; } .choice__ic svg { width: 36px; height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .ci-dot, .ci-star, .ci-ring, .choice__ic { animation: none !important; } }
+.choice label:hover .ci-rec { animation: rec 1s steps(1) infinite; }
+@keyframes rec { 50% { opacity: 0; } }
+
+/* Sélection : la couleur de la vignette se répand dans toute la carte */
+.choice[data-c="ia"], .choice[data-c="all"], .choice[data-c="tel"] { --ink: var(--night); }
+.choice label { overflow: hidden; isolation: isolate; }
+.choice label::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--cc); clip-path: circle(0 at 46px 50%); transition: clip-path .55s cubic-bezier(.6, 0, .3, 1); }
+.choice input:checked + label::before { clip-path: circle(150% at 46px 50%); transition: clip-path .75s cubic-bezier(.5, 0, .2, 1); }
+.choice input:checked + label { border-color: transparent !important; }
+.choice input:checked + label b { color: var(--ink, var(--bone)); }
+.choice input:checked + label .choice__tx > span { color: var(--ink, var(--bone)); opacity: .85; }
+.choice label b, .choice label .choice__tx span { transition: color .35s .15s, opacity .35s .15s; }
+.choice input:checked + label .choice__ic { background: rgba(14, 12, 34, .14); animation: chop .6s cubic-bezier(.3, 1.6, .5, 1) .15s both; }
+.choice[data-c="all"] input:checked + label .choice__ic { background: rgba(14, 12, 34, .08); }
+@keyframes chop { 0% { transform: none; } 40% { transform: translateY(-7px) rotate(-6deg) scale(1.06); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .choice label::before { transition: none !important; } }
+.choice label b { color: var(--bone); }
+.choice input:checked + label b { color: var(--ink, var(--bone)); }
