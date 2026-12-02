@@ -133,3 +133,89 @@
 .case__poster img[src*="sb-logo-actuel"] { background: #1b4a8a; }
 @media (max-width: 700px) { .sb-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .js .case__motion figure.reveal video { clip-path: none; } }
+
+/* ===== Études de cas : objets de l'atelier plutôt que cartes génériques ===== */
+/* Ouverture : titre à gauche, fiche papier épinglée à droite */
+.case__hero { grid-template-columns: minmax(0, 1.5fr) minmax(270px, .9fr); column-gap: clamp(30px, 6vw, 100px); align-items: start; }
+.case__head { display: grid; gap: 20px; }
+.case .back { font: 600 22px/1 var(--font-hand); color: var(--dim); }
+.case .back::before { width: 30px; height: 14px; background: none; border: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 14'%3E%3Cpath d='M28 8 C20 4 12 10 3 7 M8 2 L2 7 L9 12' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 14'%3E%3Cpath d='M28 8 C20 4 12 10 3 7 M8 2 L2 7 L9 12' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  background-color: currentColor; }
+.case__hero .eyebrow { font: 600 clamp(22px, 2vw, 26px)/1.15 var(--font-hand); letter-spacing: 0; text-transform: none; color: var(--sun); rotate: -1.5deg; transform-origin: left; }
+
+.case__tag { position: relative; margin-top: clamp(10px, 4vw, 60px); padding: 34px 28px 26px; background: var(--bone); color: var(--night); border-radius: 3px; transform-origin: 50% 0; rotate: 2deg; box-shadow: 0 34px 60px -28px rgba(0, 0, 0, .85); }
+.case__tag .pc__pin { top: -10px; }
+.case__tag-t { margin: 0 0 6px; font: 700 26px/1 var(--font-hand); color: var(--magenta); }
+.case__tag dl { margin: 0; }
+.case__tag dl div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(14, 12, 34, .12); }
+.case__tag dt { font: 600 19px/1.2 var(--font-hand); color: rgba(14, 12, 34, .55); }
+.case__tag dd { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.case__tag dd a { color: var(--night); text-decoration-color: var(--magenta); text-decoration-thickness: 2px; }
+.case__tag .case__flag { margin: 18px 0 0; padding: 0; border: 0; background: none; color: rgba(14, 12, 34, .72); font-size: 14px; line-height: 1.5; }
+.case__tag .case__flag strong { display: table; margin: 0 0 10px -4px; padding: 3px 10px 1px; border: 3px solid var(--magenta); border-radius: 5px; color: var(--magenta); font: 900 19px/1.1 var(--font-display); letter-spacing: .05em; text-transform: uppercase; rotate: -4deg; opacity: .88; }
+.js .case__tag strong { animation: tagStamp .5s cubic-bezier(.2, 1.5, .4, 1) .9s both; }
+@keyframes tagStamp { from { opacity: 0; scale: 1.8; } }
+
+/* Titres : un trait à main levée sous le mot en italique */
+.case h2.display em { padding-bottom: .1em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C22 3 38 11 58 6 S98 3 118 7' fill='none' stroke='%23E0307E' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 100% .2em no-repeat; }
+
+/* Le brief : texte à gauche, cahier des charges sur papier à droite */
+.case__brief { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 7vw, 110px); align-items: start; }
+.case__brief .case__text { display: contents; }
+.case__brief > h2, .case__brief .case__text > :not(ul) { grid-column: 1; }
+.case__brief .case__text > p { margin: 0 0 18px; }
+.case__brief .case__text > p:first-child { color: var(--bone); font-size: clamp(18px, 1.5vw, 20px); line-height: 1.55; }
+.case__brief ul { grid-column: 2; grid-row: 1 / span 8; position: relative; margin: 20px 0 0; padding: 30px 26px 22px 66px; list-style: none; background: var(--bone); border-radius: 3px; rotate: 1.2deg; box-shadow: 0 34px 60px -28px rgba(0, 0, 0, .85); }
+.case__brief ul::before { content: ""; position: absolute; left: 48px; top: 0; bottom: 0; width: 2px; background: rgba(224, 48, 126, .45); }
+.case__brief ul::after { content: ""; position: absolute; top: -14px; left: 50%; width: 120px; height: 30px; margin-left: -60px; background: rgba(255, 194, 75, .8); rotate: -3deg; clip-path: polygon(2% 8%, 98% 0, 100% 92%, 0 100%); }
+.case__brief li { padding: 13px 0 13px 0 !important; border-bottom: 1px solid rgba(14, 12, 34, .12); color: rgba(14, 12, 34, .72) !important; font-size: 15.5px; line-height: 1.5; }
+.case__brief li:last-child { border-bottom: 0; }
+.case__brief li strong, .case__brief li b { color: var(--night); }
+.case__brief li::before { left: -42px !important; top: 12px !important; width: 26px !important; height: 24px !important; transform: none !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='M3 13 C6 15 8 18 10 21 C13 13 18 7 24 2' fill='none' stroke='%23E0307E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat !important; }
+
+/* Citations : un coup de surligneur plutôt qu'un guillemet géant */
+.case__quote { color: var(--bone) !important; text-decoration: underline; text-decoration-color: rgba(224, 48, 126, .6); text-decoration-thickness: .32em; text-underline-offset: -.12em; text-decoration-skip-ink: none; }
+
+/* Déclinaisons : tirages photo scotchés */
+.sb-grid figure, .case__decl figure:not([data-tilt]) { position: relative; padding: 12px 12px 6px; background: var(--bone); border-radius: 2px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .85); }
+.sb-grid figure:nth-child(odd) { rotate: -.6deg; } .sb-grid figure:nth-child(even) { rotate: .8deg; }
+.case__decl figure:not([data-tilt]) { rotate: -1deg; }
+.sb-grid img, .case__decl figure:not([data-tilt]) img { border-radius: 0; box-shadow: none; }
+.sb-grid figcaption, .case__decl figure:not([data-tilt]) figcaption { margin-top: 6px; font: 600 20px/1.25 var(--font-hand); color: rgba(14, 12, 34, .7); }
+.sb-grid figcaption b, .case__decl figure:not([data-tilt]) figcaption b { color: var(--night); font-weight: 700; }
+.sb-grid figure::before, .case__decl figure:not([data-tilt])::before { content: ""; position: absolute; z-index: 2; top: -12px; left: 50%; width: 96px; height: 26px; margin-left: -48px; background: rgba(255, 194, 75, .8); rotate: 2deg; clip-path: polygon(2% 8%, 98% 0, 100% 92%, 0 100%); }
+.sb-grid figure:nth-child(even)::before { rotate: -4deg; background: rgba(224, 48, 126, .7); }
+
+/* Projet suivant : une photo épinglée et un panneau qui pointe la suite */
+.case__next { margin-top: clamp(100px, 12vw, 170px); }
+.nx { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(30px, 6vw, 90px); text-decoration: none; color: var(--night); }
+.nx__photo { position: relative; display: block; padding: 12px 12px 46px; background: var(--bone); border-radius: 2px; rotate: -3deg; box-shadow: 0 34px 60px -28px rgba(0, 0, 0, .85); transition: rotate .8s cubic-bezier(.3, 1.6, .5, 1); }
+.nx__photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.nx:hover .nx__photo { rotate: 0deg; }
+.nx__sign { position: relative; display: block; padding-top: 70px; transform-origin: 30% 0; }
+.nx__sign::before, .nx__sign::after { content: ""; position: absolute; top: 0; height: 74px; width: 2px; background: rgba(244, 240, 234, .55); }
+.nx__sign::before { left: 14%; } .nx__sign::after { left: 52%; }
+.nx__board { display: grid; gap: 8px; padding: 26px 90px 26px 30px; background: var(--sun); clip-path: polygon(0 0, calc(100% - 60px) 0, 100% 50%, calc(100% - 60px) 100%, 0 100%); border-radius: 4px; transition: background .4s; }
+.nx:hover .nx__board { background: var(--magenta); color: var(--bone); }
+.nx__board small { font: 700 24px/1 var(--font-hand); }
+.nx__board b { font: 900 clamp(30px, 3.4vw, 52px)/.92 var(--font-display); text-transform: uppercase; }
+.nx__board b em { display: block; font-size: .8em; text-transform: none; }
+.nx__board > span { font-size: 15px; font-weight: 600; opacity: .75; }
+.nx:hover .nx__sign { animation: nxSwing 1.6s ease-out; }
+@keyframes nxSwing { 20% { rotate: 4deg; } 45% { rotate: -2.5deg; } 70% { rotate: 1.2deg; } }
+.case .pole__cta { margin-top: clamp(60px, 7vw, 90px); }
+
+@media (max-width: 1000px) {
+  .case__hero, .case__brief, .nx { grid-template-columns: 1fr; }
+  .case__brief ul { grid-column: 1; grid-row: auto; margin-bottom: 20px; }
+  .case__tag { max-width: 460px; rotate: 1deg; margin-top: 16px; }
+  .nx__photo { max-width: 420px; }
+}
+@media (max-width: 600px) {
+  .case__tag dl div { grid-template-columns: 1fr; gap: 2px; }
+  .case__brief ul { padding: 28px 18px 18px 52px; } .case__brief ul::before { left: 38px; } .case__brief li::before { left: -36px !important; width: 22px !important; }
+  .nx__board { padding-right: 70px; clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 50%, calc(100% - 44px) 100%, 0 100%); }
+}
+@media (prefers-reduced-motion: reduce) { .nx:hover .nx__sign, .js .case__tag strong { animation: none; } }

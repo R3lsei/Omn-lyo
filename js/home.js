@@ -665,3 +665,8 @@ $$("[data-pinned]").forEach(fig => {
     if (document.fonts) document.fonts.ready.then(fit);
   });
 })();
+
+/* Études de cas : la fiche épinglée bouge au passage de la souris */
+$$(".case__tag").forEach(tag => {
+  if (!reduced) Swing.add({ el: tag, rest: 2, gain: .06, max: 4, K: 20, C: 2.4, apply: a => (tag.style.rotate = `${a.toFixed(2)}deg`) });
+});
