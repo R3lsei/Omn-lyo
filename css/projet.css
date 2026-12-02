@@ -176,17 +176,7 @@
 .case__brief li::before { left: -42px !important; top: 12px !important; width: 26px !important; height: 24px !important; transform: none !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='M3 13 C6 15 8 18 10 21 C13 13 18 7 24 2' fill='none' stroke='%23E0307E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat !important; }
 
 /* Citations : un coup de surligneur plutôt qu'un guillemet géant */
-.case__quote { color: var(--bone) !important; text-decoration: underline; text-decoration-color: rgba(224, 48, 126, .6); text-decoration-thickness: .32em; text-underline-offset: -.12em; text-decoration-skip-ink: none; }
 
-/* Déclinaisons : tirages photo scotchés */
-.sb-grid figure, .case__decl figure:not([data-tilt]) { position: relative; padding: 12px 12px 6px; background: var(--bone); border-radius: 2px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .85); }
-.sb-grid figure:nth-child(odd) { rotate: -.6deg; } .sb-grid figure:nth-child(even) { rotate: .8deg; }
-.case__decl figure:not([data-tilt]) { rotate: -1deg; }
-.sb-grid img, .case__decl figure:not([data-tilt]) img { border-radius: 0; box-shadow: none; }
-.sb-grid figcaption, .case__decl figure:not([data-tilt]) figcaption { margin-top: 6px; font: 600 20px/1.25 var(--font-hand); color: rgba(14, 12, 34, .7); }
-.sb-grid figcaption b, .case__decl figure:not([data-tilt]) figcaption b { color: var(--night); font-weight: 700; }
-.sb-grid figure::before, .case__decl figure:not([data-tilt])::before { content: ""; position: absolute; z-index: 2; top: -12px; left: 50%; width: 96px; height: 26px; margin-left: -48px; background: rgba(255, 194, 75, .8); rotate: 2deg; clip-path: polygon(2% 8%, 98% 0, 100% 92%, 0 100%); }
-.sb-grid figure:nth-child(even)::before { rotate: -4deg; background: rgba(224, 48, 126, .7); }
 
 /* Projet suivant : une photo épinglée et un panneau qui pointe la suite */
 .case__next { margin-top: clamp(100px, 12vw, 170px); }
@@ -219,3 +209,27 @@
   .nx__board { padding-right: 70px; clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 50%, calc(100% - 44px) 100%, 0 100%); }
 }
 @media (prefers-reduced-motion: reduce) { .nx:hover .nx__sign, .js .case__tag strong { animation: none; } }
+
+/* Plus d'air */
+.case__block, .case__wide { margin-top: clamp(120px, 15vw, 220px); }
+.case__wide { padding: clamp(100px, 12vw, 170px) 0; }
+.case__hero { margin-bottom: clamp(70px, 9vw, 120px); }
+.case__head { gap: 28px; }
+.case__tag { rotate: 1deg; padding: 30px 30px 26px; }
+.case__tag dl div { padding: 12px 0; }
+.case__brief ul { rotate: .6deg; padding: 40px 34px 30px 72px; }
+.case__brief ul::before { left: 52px; }
+.case__brief li { padding: 18px 0 !important; }
+.case__brief li::before { top: 17px !important; }
+.case__brief .case__text > p { margin-bottom: 24px; }
+.case__text p { line-height: 1.7; }
+.case__intro { margin-bottom: clamp(40px, 5vw, 70px); }
+.sb-grid { gap: clamp(26px, 3.4vw, 48px); }
+.case__decl { gap: clamp(30px, 5vw, 70px); }
+.sb-grid figcaption, .case__decl figcaption { font: 600 20px/1.3 var(--font-hand); color: var(--dim); }
+.case .why { margin-top: 20px; }
+.case__next { margin-top: clamp(130px, 15vw, 220px); }
+.case .pole__cta { margin-top: clamp(90px, 10vw, 140px); }
+/* Carrousel centré à l'écran */
+.case .car__deck, .case .car__nav { margin-inline: auto; }
+.case .car + .case__order, .case .case__order { max-width: 820px; margin: 70px auto 0; text-align: center; }
