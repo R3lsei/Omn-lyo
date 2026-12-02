@@ -622,3 +622,46 @@ $$("[data-pinned]").forEach(fig => {
     if (!raf) { last = 0; raf = requestAnimationFrame(step); }
   });
 })();
+
+/* Projets : les fiches « pourquoi » en carrousel, comme un paquet d'autocollants */
+(function deck() {
+  $$(".case__block .why").forEach(ol => {
+    const items = [...ol.children], n = items.length; if (n < 2) return;
+    const car = document.createElement("div"); car.className = "car"; car.setAttribute("role", "region"); car.setAttribute("aria-roledescription", "carrousel"); car.setAttribute("aria-label", "Le pourquoi de chaque élément");
+    const deckEl = document.createElement("div"); deckEl.className = "car__deck";
+    ol.parentElement.insertBefore(car, ol); deckEl.appendChild(ol); car.appendChild(deckEl);
+    const arrow = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const nav = document.createElement("div"); nav.className = "car__nav";
+    const birdSign = `<svg viewBox="0 0 120 112" aria-hidden="true"><rect x="56" y="58" width="8" height="52" rx="3" fill="#F4F0EA" opacity=".85"/><g class="nb__sign"><rect x="10" y="40" width="100" height="40" rx="9" fill="#FFC24B"/><rect x="10" y="40" width="100" height="40" rx="9" fill="none" stroke="#0E0C22" stroke-width="2.5" opacity=".18"/><circle cx="20" cy="50" r="2.2" fill="#0E0C22" opacity=".35"/><circle cx="100" cy="50" r="2.2" fill="#0E0C22" opacity=".35"/><path d="M36 60 H82 M69 48 L82 60 L69 72" fill="none" stroke="#0E0C22" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(52 -3.5) scale(.56)"><g class="nb__bird"><g><path d="M14 44 L0 36 L4 50 Z" fill="#E0307E"/><path d="M14 46 C14 26 30 14 50 16 C66 17 76 28 76 42 C76 60 60 70 42 68 C30 67 20 60 14 46 Z" fill="#7A6CF0"/><path d="M30 50 C36 62 56 64 66 52 C60 58 40 60 30 50 Z" fill="#F4F0EA"/><g class="nb__wing"><path d="M24 44 C30 34 48 34 54 46 C46 44 34 48 24 44 Z" fill="#E0307E"/></g><g class="nb__head"><g class="nb__eye"><circle cx="62" cy="30" r="3.8" fill="#0E0C22"/><circle cx="63.2" cy="28.8" r="1.2" fill="#fff"/></g><path class="nb__shut" d="M57.5 31 Q62 34.5 66.5 31" fill="none" stroke="#0E0C22" stroke-width="2.4" stroke-linecap="round"/><path d="M74 31 L88 34 L74 38 Z" fill="#FFC24B"/></g></g><path d="M40 68 L38 78 M52 68 L54 78" stroke="#FFC24B" stroke-width="3.4" stroke-linecap="round"/></g></g><g class="nb__z"><text x="102" y="8" font-family="Caveat, cursive" font-weight="700" font-size="20" fill="#F4F0EA">z</text></g></svg>`;
+    nav.innerHTML = `<button class="nb prev" type="button" aria-label="Fiche précédente">${birdSign}</button>
+      <div class="car__mid"><span class="car__count" aria-live="polite"></span><span class="car__dots">${items.map((_, k) => `<button type="button" aria-label="Fiche ${k + 1}"></button>`).join("")}</span><span class="car__hint" aria-hidden="true">la suite →</span></div>
+      <button class="nb next" type="button" aria-label="Fiche suivante">${birdSign}</button>`;
+    car.appendChild(nav);
+    const prev = nav.querySelector(".nb.prev"), next = nav.querySelector(".nb.next"), count = nav.querySelector(".car__count"), dots = [...nav.querySelectorAll(".car__dots button")];
+    let cur = 0;
+    const fit = () => { let h = 0; items.forEach(li => { li.style.position = "relative"; h = Math.max(h, li.offsetHeight); li.style.position = ""; }); ol.style.height = h + "px"; deckEl.style.setProperty("--ch", h + "px"); };
+    const show = (k, user) => {
+      cur = Math.max(0, Math.min(n - 1, k));
+      items.forEach((li, i) => {
+        li.classList.remove("is-cur", "is-n1", "is-n2", "is-far", "is-gone");
+        li.classList.add(i < cur ? "is-gone" : i === cur ? "is-cur" : i === cur + 1 ? "is-n1" : i === cur + 2 ? "is-n2" : "is-far");
+        li.toggleAttribute("inert", i !== cur); li.setAttribute("aria-hidden", i !== cur);
+      });
+      count.textContent = `n°${cur + 1} / ${n}`;
+      dots.forEach((d, i) => d.classList.toggle("on", i === cur));
+      prev.disabled = cur === 0; next.disabled = cur === n - 1;
+      if (user) car.classList.add("is-used");
+    };
+    const peck = b => { b.classList.remove("is-peck"); void b.offsetWidth; b.classList.add("is-peck"); };
+    prev.addEventListener("click", () => { peck(prev); show(cur - 1, true); });
+    next.addEventListener("click", () => { peck(next); show(cur + 1, true); });
+    dots.forEach((d, i) => d.addEventListener("click", () => show(i, true)));
+    car.addEventListener("keydown", e => { if (e.key === "ArrowRight") { show(cur + 1, true); e.preventDefault(); } if (e.key === "ArrowLeft") { show(cur - 1, true); e.preventDefault(); } });
+    let x0 = null;
+    deckEl.addEventListener("pointerdown", e => { x0 = e.clientX; });
+    deckEl.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 45) show(cur + (dx < 0 ? 1 : -1), true); });
+    fit(); show(0);
+    addEventListener("resize", fit); addEventListener("load", fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+  });
+})();
