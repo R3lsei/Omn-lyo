@@ -670,3 +670,18 @@ $$("[data-pinned]").forEach(fig => {
 $$(".case__tag").forEach(tag => {
   if (!reduced) Swing.add({ el: tag, rest: 2, gain: .06, max: 4, K: 20, C: 2.4, apply: a => (tag.style.rotate = `${a.toFixed(2)}deg`) });
 });
+
+/* La Solidaire : l'animation se lance dès qu'on arrive dessus */
+$$("[data-film]").forEach(fig => {
+  const v = fig.querySelector("video"), btn = fig.querySelector(".film__sound"), lb = btn.querySelector(".film__lb");
+  let paused = false;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !paused) v.play().catch(() => {}); else v.pause();
+  }, { threshold: .35 }).observe(v);
+  v.addEventListener("click", () => { paused = !v.paused; paused ? v.pause() : v.play().catch(() => {}); });
+  btn.addEventListener("click", () => {
+    v.muted = !v.muted; btn.setAttribute("aria-pressed", String(!v.muted));
+    lb.textContent = v.muted ? "Activer le son" : "Couper le son";
+    if (!v.muted) { if (v.currentTime > 1) v.currentTime = 0; paused = false; v.play().catch(() => {}); }
+  });
+});
