@@ -845,3 +845,24 @@ ul, ol { padding: 0; list-style: none; }
 .car__nav { position: relative; z-index: 10; }
 .car__mid { justify-content: center; }
 .car__hint { position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%) rotate(-2deg); white-space: nowrap; }
+
+/* Pourquoi : la coureuse du « 1 » court */
+.wi-runner, .wi-armf, .wi-armb, .wi-legf, .wi-legb, .wi-tail, .wi-speed { transform-box: view-box; }
+.wi-armf, .wi-armb { transform-origin: 28px 17.5px; }
+.wi-legf, .wi-legb { transform-origin: 25px 28px; }
+.wi-tail { transform-origin: 26px 7.5px; }
+.wi-runner { animation: wiBob .5s ease-in-out infinite; }
+.wi-armf { animation: wiSwingA .5s ease-in-out infinite; } .wi-armb { animation: wiSwingA .5s ease-in-out infinite reverse; }
+.wi-legf { animation: wiSwingL .5s ease-in-out infinite; } .wi-legb { animation: wiSwingL .5s ease-in-out infinite reverse; }
+.wi-tail { animation: wiTail .5s ease-in-out infinite; }
+.wi-speed { animation: wiSpeed .5s linear infinite; }
+.wi-runner, .wi-runner *, .wi-speed { animation-play-state: paused; }
+.why li:hover .wi-runner, .why li:hover .wi-runner *, .why li:hover .wi-speed,
+.why li.is-cur .wi-runner, .why li.is-cur .wi-runner *, .why li.is-cur .wi-speed { animation-play-state: running; }
+.why li:hover .wi-runner, .why li:hover .wi-runner *, .why li:hover .wi-speed { animation-duration: .32s; }
+@keyframes wiBob { 50% { transform: translateY(-1.6px); } }
+@keyframes wiSwingA { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(18deg); } }
+@keyframes wiSwingL { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(16deg); } }
+@keyframes wiTail { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+@keyframes wiSpeed { from { transform: translateX(3px); opacity: .2; } 50% { opacity: .7; } to { transform: translateX(-4px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wi-runner, .wi-runner *, .wi-speed { animation: none; } }
