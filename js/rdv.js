@@ -155,7 +155,10 @@ $$("[data-year]").forEach(el => (el.textContent = new Date().getFullYear()));
       : "L'envoi automatique n'a pas abouti. Envoyez-la depuis votre messagerie, ou copiez-la et écrivez-moi à l'adresse ci-dessous.";
     $("#done-body").textContent = text;
     $("#done-mail").href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Demande de rendez-vous — " + val("nom"))}&body=${encodeURIComponent(text)}`;
-    $("#done-mail").hidden = sent;
+    // Demande bien reçue : écrire par e-mail reste possible, mais facultatif
+    $("#done-mail").textContent = sent ? "M'écrire aussi par e-mail (facultatif)" : "Ouvrir dans ma messagerie";
+    $("#done-mail").classList.toggle("btn--ghost", sent);
+    $("#done-copy").hidden = sent;
     stepper.forEach(s => { s.classList.remove("is-on"); s.classList.add("is-done"); });
     steps.forEach(s => s.classList.remove("is-current"));
     $("#rdv-done").classList.add("is-current");

@@ -86,7 +86,26 @@ async function rendezVous(request, env) {
     console.log("Notion a refusé la demande :", resultat.status, resultat.detail);
     return json({ ok: false, erreur: "notion" }, 502);
   }
+  await prevenir(env, resultat.id, `nouvelle demande de rendez-vous : ${nom}, le ${date.split("-").reverse().join("/")} à ${heure.replace(":", " h ")} (${format}). Contact : ${email}${telephone ? " · " + telephone : ""}`);
   return json({ ok: true });
+}
+
+/* Notification : un commentaire qui mentionne Hugo sur la fiche fait sonner Notion
+   (téléphone, ordinateur, e-mail). Un échec ici n'empêche pas l'enregistrement. */
+const HUGO = "368d872b-594c-81ce-a9d0-0002b5cfe092";
+async function prevenir(env, pageId, texteNotif) {
+  if (!pageId) return;
+  try {
+    const r = await fetch("https://api.notion.com/v1/comments", {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.NOTION_TOKEN}`, "notion-version": "2022-06-28", "content-type": "application/json" },
+      body: JSON.stringify({ parent: { page_id: pageId }, rich_text: [
+        { type: "mention", mention: { user: { id: env.NOTION_USER_ID || HUGO } } },
+        { type: "text", text: { content: " " + texteNotif } }
+      ] })
+    });
+    if (!r.ok) console.log("Commentaire Notion refusé :", r.status, (await r.text()).slice(0, 300));
+  } catch (erreur) { console.log("Commentaire Notion impossible :", String(erreur)); }
 }
 
 async function creerPage(env, properties, version, parent) {
@@ -100,7 +119,7 @@ async function creerPage(env, properties, version, parent) {
       },
       body: JSON.stringify({ parent, properties })
     });
-    if (reponse.ok) return { ok: true };
+    if (reponse.ok) { const page = await reponse.json().catch(() => ({})); return { ok: true, id: page.id }; }
     return { ok: false, status: reponse.status, detail: (await reponse.text()).slice(0, 400) };
   } catch (erreur) {
     return { ok: false, status: 0, detail: String(erreur) };
