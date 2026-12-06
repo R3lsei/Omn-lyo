@@ -704,3 +704,13 @@ $$("[data-film]").forEach(fig => {
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-on", e.isIntersecting)), { rootMargin: "-42% 0px -42% 0px" });
   rows.forEach(r => io.observe(r));
 })();
+
+/* Étude de cas : l'affiche annotée, le repère et son explication s'allument ensemble */
+(function annot() {
+  const pts = [...document.querySelectorAll(".an__pt")], lis = [...document.querySelectorAll(".an__list li")];
+  if (!pts.length) return;
+  const hot = k => { pts.forEach(p => p.classList.toggle("is-hot", p.dataset.k === k)); lis.forEach(l => l.classList.toggle("is-hot", l.dataset.k === k)); };
+  lis.forEach(l => { l.addEventListener("mouseenter", () => hot(l.dataset.k)); l.addEventListener("focus", () => hot(l.dataset.k)); });
+  pts.forEach(p => { p.addEventListener("mouseenter", () => hot(p.dataset.k)); p.addEventListener("click", () => { hot(p.dataset.k); const l = lis.find(x => x.dataset.k === p.dataset.k); if (l && innerWidth < 900) l.scrollIntoView({ behavior: "smooth", block: "center" }); }); });
+  document.querySelector(".an").addEventListener("mouseleave", () => hot(null));
+})();
