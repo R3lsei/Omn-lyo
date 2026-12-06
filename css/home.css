@@ -865,3 +865,8 @@ ul, ol { padding: 0; list-style: none; }
 .pole2 > a:hover, .pole2 > a:focus-visible, .pole2 > a.is-lit { filter: grayscale(0); box-shadow: 0 40px 70px -36px rgba(14, 12, 34, .7); }
 @media (prefers-reduced-motion: reduce) { .pole2 > a { transition: none; } }
 .poles .pole2__t { color: var(--bone); }
+/* Trois pôles : les illustrations ne s'animent qu'au survol (ou quand la carte est au centre sur téléphone) */
+.poles2 .pole2__art * { animation-play-state: paused; }
+.pole2 > a:hover .pole2__art *, .pole2 > a:focus-visible .pole2__art *, .pole2 > a.is-lit .pole2__art * { animation-play-state: running; }
+.poles2 .il-pop { opacity: 0; }
+.poles .section__head #poles-title { color: var(--magenta); }
