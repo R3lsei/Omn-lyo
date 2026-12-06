@@ -878,3 +878,5 @@ ul, ol { padding: 0; list-style: none; }
 .pole2 > a:hover .more::before, .pole2 > a:focus-visible .more::before, .pole2 > a.is-lit .more::before { transform: scaleY(1); }
 .pole2 .more .arrow { width: 16px; height: 16px; }
 .pole2 .more { border-radius: 999px; }
+.pole2 .more .arrow { display: none; }
+.pole2 .more { justify-content: center; gap: 0; }
