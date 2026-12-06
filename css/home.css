@@ -894,3 +894,9 @@ ul, ol { padding: 0; list-style: none; }
 .projects .pc .more::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--magenta); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .5s var(--ease); }
 .projects .pc:hover .more, .projects .pc:focus-visible .more, .projects .pc.is-lit .more { color: var(--bone); translate: 0 -2px; }
 .projects .pc:hover .more::before, .projects .pc:focus-visible .more::before, .projects .pc.is-lit .more::before { transform: scaleY(1); }
+
+/* ---- Pôles et projets : en couleur, sous un voile noir léger qui se lève au survol ---- */
+.pole2 > a, .projects .pc { position: relative; filter: none !important; }
+.pole2 > a::after, .projects .pc::after { content: ""; position: absolute; inset: 0; z-index: 5; background: #000; opacity: .3; pointer-events: none; border-radius: inherit; transition: opacity .7s ease; }
+.pole2 > a:hover::after, .pole2 > a:focus-visible::after, .pole2 > a.is-lit::after,
+.projects .pc:hover::after, .projects .pc:focus-visible::after, .projects .pc.is-lit::after { opacity: 0; }
