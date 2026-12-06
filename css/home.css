@@ -856,3 +856,12 @@ ul, ol { padding: 0; list-style: none; }
 .why li:hover .wi-f, .why li:hover .wi-speed, .why li.is-cur .wi-f, .why li.is-cur .wi-speed { animation-play-state: running; }
 .why li:hover .why__ic { --run: .46s; }
 @media (prefers-reduced-motion: reduce) { .wi-f, .wi-speed { animation: none; } }
+
+/* ---- Trois pôles : fond blanc, cartes en noir et blanc, la couleur revient au survol ---- */
+.poles { background: var(--bone); color: var(--night); padding-top: clamp(80px, 10vw, 140px); padding-bottom: clamp(90px, 11vw, 150px); }
+.poles .section__head h2, .poles .section__head p { color: var(--night); }
+.poles .bird path[fill="#F4F0EA"] { fill: #fff; }
+.pole2 > a { box-shadow: 0 30px 60px -40px rgba(14, 12, 34, .55); filter: grayscale(1); transition: transform .7s var(--ease), box-shadow .7s var(--ease), filter .7s ease; }
+.pole2 > a:hover, .pole2 > a:focus-visible, .pole2 > a.is-lit { filter: grayscale(0); box-shadow: 0 40px 70px -36px rgba(14, 12, 34, .7); }
+@media (prefers-reduced-motion: reduce) { .pole2 > a { transition: none; } }
+.poles .pole2__t { color: var(--bone); }

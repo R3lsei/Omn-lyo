@@ -687,3 +687,12 @@ $$("[data-film]").forEach(fig => {
     if (!v.muted) { if (v.currentTime > 1) v.currentTime = 0; paused = false; v.play().catch(() => {}); }
   });
 });
+
+/* Trois pôles : sur écran tactile, la carte au centre de l'écran reprend ses couleurs */
+(function polesLit() {
+  if (!matchMedia("(hover: none) and (pointer: coarse)").matches) return;
+  const cards = [...document.querySelectorAll(".pole2 > a")];
+  if (!cards.length) return;
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-lit", e.isIntersecting)), { rootMargin: "-38% 0px -38% 0px" });
+  cards.forEach(c => io.observe(c));
+})();
