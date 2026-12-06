@@ -1,0 +1,19 @@
+{
+  // Site statique OMNÉLYO + point d'entrée Worker pour /api/rendez-vous.
+  // Le jeton Notion n'est pas ici : il est stocké comme secret (NOTION_TOKEN)
+  // dans Paramètres > Variables d'exécution et secrets du Worker.
+  "name": "omn-lyo",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "NOTION_DB_ID": "42ea06a9-cf9e-814a-83e2-ffe0252cba65",
+    "NOTION_DATA_SOURCE_ID": "42ea06a9-cf9e-8112-b14e-000b2762d29d"
+  }
+}

@@ -9,6 +9,12 @@ Code source du site **[omnelyo.com](https://omnelyo.com/)**, le site d'**Agence 
 
 Site statique (HTML, CSS, JavaScript, sans dépendance), en ligne sur https://omnelyo.com/.
 
+Il est servi par un Worker Cloudflare (`omn-lyo`), déployé automatiquement à chaque push sur `main` :
+
+- `wrangler.jsonc` : configuration du Worker et des fichiers statiques (`.assetsignore` liste ce qui n'est pas publié).
+- `src/index.js` : sert les pages du site et expose `POST /api/rendez-vous`, qui enregistre chaque demande dans la base Notion « Rendez-vous Omnélyo » (statut « À confirmer », horaire à l'heure de Paris).
+- Le jeton Notion n'est pas dans le dépôt : c'est le secret `NOTION_TOKEN`, à créer dans Cloudflare (Worker `omn-lyo` > Paramètres > Variables d'exécution et secrets). L'intégration Notion doit aussi être connectée à la base. Sans ce secret, le formulaire bascule sur l'envoi par e-mail.
+
 ## Pages
 
 - `/` accueil
