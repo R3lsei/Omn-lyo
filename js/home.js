@@ -696,3 +696,11 @@ $$("[data-film]").forEach(fig => {
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-lit", e.isIntersecting)), { rootMargin: "-38% 0px -38% 0px" });
   cards.forEach(c => io.observe(c));
 })();
+
+/* Prestations des pôles : la ligne qui passe au milieu de l'écran s'allume, pour suivre sa lecture */
+(function ppLit() {
+  const rows = [...document.querySelectorAll(".pp__card")];
+  if (!rows.length) return;
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-on", e.isIntersecting)), { rootMargin: "-42% 0px -42% 0px" });
+  rows.forEach(r => io.observe(r));
+})();
