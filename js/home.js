@@ -691,7 +691,7 @@ $$("[data-film]").forEach(fig => {
 /* Trois pôles : sur écran tactile, la carte au centre de l'écran reprend ses couleurs */
 (function polesLit() {
   if (!matchMedia("(hover: none) and (pointer: coarse)").matches) return;
-  const cards = [...document.querySelectorAll(".pole2 > a")];
+  const cards = [...document.querySelectorAll(".pole2 > a, .projects .pc")];
   if (!cards.length) return;
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-lit", e.isIntersecting)), { rootMargin: "-38% 0px -38% 0px" });
   cards.forEach(c => io.observe(c));
