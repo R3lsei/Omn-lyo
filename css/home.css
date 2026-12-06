@@ -870,3 +870,11 @@ ul, ol { padding: 0; list-style: none; }
 .pole2 > a:hover .pole2__art *, .pole2 > a:focus-visible .pole2__art *, .pole2 > a.is-lit .pole2__art * { animation-play-state: running; }
 .poles2 .il-pop { opacity: 0; }
 .poles .section__head #poles-title { color: var(--magenta); }
+/* Trois pôles : « Découvrir » devient un vrai bouton, centré en bas de la carte */
+.pole2__body { padding-bottom: clamp(26px, 2.6vw, 34px); }
+.pole2 .more { margin-top: auto; align-self: center; padding: 15px 26px; background: var(--bone); color: var(--night); font-size: 15.5px; position: relative; overflow: hidden; isolation: isolate; transition: color .5s var(--ease), translate .45s var(--ease); }
+.pole2 .more::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--magenta); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .5s var(--ease); }
+.pole2 > a:hover .more, .pole2 > a:focus-visible .more, .pole2 > a.is-lit .more { color: var(--bone); translate: 0 -2px; }
+.pole2 > a:hover .more::before, .pole2 > a:focus-visible .more::before, .pole2 > a.is-lit .more::before { transform: scaleY(1); }
+.pole2 .more .arrow { width: 16px; height: 16px; }
+.pole2 .more { border-radius: 999px; }
