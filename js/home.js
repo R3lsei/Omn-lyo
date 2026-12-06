@@ -220,8 +220,8 @@ if (!reduced) {
   const stage = hero.querySelector(".hero__stage");
   stage.querySelectorAll(".hero__tag, .hero__down").forEach(el => el.classList.add("hero__fade"));
   hero.classList.add("is-tunnel");
-  // point visé : le creux du grand O du logo (x 114 / 236.65, y 37 / 114.86 dans le dessin)
-  const HX = 114 / 236.65, HY = 37 / 114.86;
+  // point visé : le creux du premier O de « OMNÉLYO » (x 17.5 / 236.65, y 23.5 / 39 dans le dessin)
+  const HX = 17.5 / 236.65, HY = 23.5 / 39;
   const cl = v => Math.max(0, Math.min(1, v));
   const smooth = q => q * q * (3 - 2 * q);
   let base = null, cur = 0, last = 0, visible = true, raf = 0;
@@ -229,7 +229,7 @@ if (!reduced) {
   const measure = () => {
     zoom.style.transform = "none";
     const z = zoom.getBoundingClientRect(), st = stage.getBoundingClientRect();
-    base = { hx: z.left - st.left + z.width * HX, hy: z.top - st.top + z.height * HY, cx: st.width / 2, cy: st.height / 2, r: z.width * .06, d: Math.hypot(st.width, st.height) / 2 };
+    base = { hx: z.left - st.left + z.width * HX, hy: z.top - st.top + z.height * HY, cx: st.width / 2, cy: st.height / 2, r: z.width * .036, d: Math.hypot(st.width, st.height) / 2 };
     cur = target(); apply(cur);
   };
   function apply(p) {
